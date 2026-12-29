@@ -3,16 +3,19 @@
 const fs = require('fs');
 
 function reverseLines() {
+  // Read all input from stdin efficiently
   const input = fs.readFileSync(0, 'utf8');
+  if (!input) return;
+  
   const lines = input.split(/\r?\n/);
-  
-  // The problem usually wants the last line to be reversed if the file ends in a newline
-  // Let's look at the examples if possible, but reversing lines is standard.
-  // Actually, standard reverse file by lines:
-  // "lines" split will have an extra empty string if ends with newline.
-  
-  let result = lines.reverse().join('\n');
-  process.stdout.write(result);
+  // Handle trailing newline correctly
+  if (lines.length > 0 && lines[lines.length - 1] === '') {
+    lines.pop();
+    lines.reverse();
+    process.stdout.write(lines.join('\n') + (lines.length > 0 ? '\n' : ''));
+  } else {
+    process.stdout.write(lines.reverse().join('\n'));
+  }
 }
 
 reverseLines();
